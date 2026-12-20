@@ -1,0 +1,8 @@
+{
+  "scope": "可执行文件内嵌资源目录读取器，按 (type_id, res_id) 定位资源切片并严格校验偏移+长度不越出资源段。",
+  "domain": "类型 ID、资源 ID 与切片越界共 24 组资源打开校验。",
+  "mutant": [
+    "        if t.types[i] == type_id && t.ids[i] == res_id {",
+    "        if t.types[i] == type_id {"
+  ]
+}
