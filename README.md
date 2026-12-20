@@ -1,6 +1,6 @@
 # k-binaryfmt-resources
 
-K1177 · 可执行资源读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1177 · 可执行资源读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 可执行文件内嵌资源目录读取器，按 (type_id, res_id) 定位资源切片并严格校验偏移+长度不越出资源段。
 
@@ -11,7 +11,7 @@ K1177 · 可执行资源读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_resources;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-resources --version "^0.1.0"
+k add kense-labs/k-binaryfmt-resources --version "^0.1.1"
 k lock
 k audit
 ```
