@@ -1,7 +1,7 @@
 namespace binaryfmt_resources;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_resources_core;
 
 struct ResourceTable {
     section_len: i64    = 128,
@@ -28,7 +28,7 @@ fn resources_diagnostic(rc: i64) -> const u8[:] {
 fn open_resource(t: const ResourceTable&, type_id: i64, res_id: i64) -> ResourceView {
     for i in 0..t.count {
         if t.types[i] == type_id && t.ids[i] == res_id {
-            if !core::fits(t.section_len, t.offs[i], t.lens[i]) {
+            if !binaryfmt_resources_core::fits(t.section_len, t.offs[i], t.lens[i]) {
                 return ResourceView { ok: false, rc: 2, .. };
             }
             return ResourceView { ok: true, rc: 0, offset: t.offs[i], len: t.lens[i] };
