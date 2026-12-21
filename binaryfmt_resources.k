@@ -19,14 +19,15 @@ struct ResourceView {
     len:    i64  = 0,
 }
 
-fn resources_diagnostic(rc: i64) -> const u8[:] {
+inline fn resources_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "resource not found"; }
     return "resource data slice exceeds resource section bounds";
 }
 
-fn open_resource(t: const ResourceTable&, type_id: i64, res_id: i64) -> ResourceView {
-    for i in 0..t.count {
+inline fn open_resource(t: const ResourceTable&, type_id: i64, res_id: i64) -> ResourceView {
+    for i in 0..8 {
+        if i >= t.count { break; }
         if t.types[i] == type_id && t.ids[i] == res_id {
             if !binaryfmt_resources_core::fits(t.section_len, t.offs[i], t.lens[i]) {
                 return ResourceView { ok: false, rc: 2, .. };
